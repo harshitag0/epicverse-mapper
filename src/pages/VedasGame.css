@@ -1,0 +1,248 @@
+.vedas-game {
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #FFFEF9;
+}
+
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #8B4513;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: white;
+  transform: translateX(-5px);
+}
+
+.vedas-background {
+  min-height: 40vh;
+  width: 100%;
+  background-image: url('/cards.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.vedas-title {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(-30px);
+  transition: all 1.5s ease-out;
+}
+
+.vedas-title.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.vedas-title h1 {
+  font-size: 3.5rem;
+  color: #8B4513;
+  font-weight: 700;
+  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 2px;
+  margin: 0;
+}
+
+.vedas-title .subtitle {
+  font-size: 1.5rem;
+  color: #DC143C;
+  font-weight: 400;
+  font-family: 'Georgia', 'Palatino', serif;
+  font-style: italic;
+  text-shadow: 
+    1px 1px 3px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(220, 20, 60, 0.3);
+  letter-spacing: 1px;
+  margin: 20px 0 0 0;
+}
+
+.vedas-section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  background: #FFFEF9;
+}
+
+.vedas-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+  opacity: 0;
+  transition: opacity 1s ease-out;
+}
+
+.vedas-container.visible {
+  opacity: 1;
+}
+
+.vedas-container.visible .veda-card {
+  animation: slideUp 0.8s ease-out forwards;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.veda-card {
+  background-image: url('/cards.jpeg');
+  background-size: cover;
+  background-position: center;
+  border: 4px solid;
+  border-radius: 20px;
+  padding: 35px 30px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  transition: all 0.4s ease;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  height: 520px;
+}
+
+.veda-card:hover {
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.veda-name {
+  font-size: 2rem;
+  color: #8B2500;
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+  line-height: 1.2;
+}
+
+.veda-subtitle {
+  font-size: 1.2rem;
+  color: #D2691E;
+  font-weight: 600;
+  margin-bottom: 15px;
+  font-style: italic;
+}
+
+.veda-about {
+  font-size: 1rem;
+  color: #3c3c3c;
+  line-height: 1.6;
+  margin-bottom: 20px;
+  font-weight: 500;
+  height: 50px;
+}
+
+.veda-shloka {
+  font-size: 1.3rem;
+  color: #2c2c2c;
+  line-height: 2;
+  margin-bottom: 20px;
+  font-family: 'Noto Sans Devanagari', 'Kokila', 'Mangal', sans-serif;
+  font-weight: 600;
+  text-shadow: 0.5px 0.5px 1px rgba(255, 255, 255, 0.7);
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.veda-meaning {
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 2px solid rgba(139, 69, 19, 0.3);
+  min-height: 120px;
+}
+
+.veda-meaning .meaning-label {
+  display: block;
+  font-size: 1.1rem;
+  color: #D2691E;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.veda-meaning p {
+  font-size: 1rem;
+  color: #3c3c3c;
+  line-height: 1.7;
+  font-weight: 500;
+}
+
+@media (max-width: 1024px) {
+  .vedas-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .vedas-title h1 {
+    font-size: 2.2rem;
+  }
+
+  .vedas-title .subtitle {
+    font-size: 1.1rem;
+  }
+
+  .vedas-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .veda-card {
+    padding: 30px 25px;
+    height: auto;
+    min-height: 480px;
+  }
+
+  .veda-name {
+    font-size: 1.6rem;
+  }
+
+  .veda-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .veda-about {
+    font-size: 0.95rem;
+    height: auto;
+    min-height: 50px;
+  }
+
+  .veda-shloka {
+    font-size: 1.1rem;
+  }
+
+  .veda-meaning {
+    min-height: 100px;
+  }
+
+  .veda-meaning p {
+    font-size: 0.95rem;
+  }
+}

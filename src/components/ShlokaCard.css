@@ -1,0 +1,204 @@
+.shloka-card {
+  position: relative;
+  padding: 40px 20px;
+  margin: 30px auto;
+  max-width: 650px;
+}
+
+.shloka-card::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 110%;
+  height: 110%;
+  background: radial-gradient(ellipse at center, 
+    rgba(255, 255, 102, 0.6) 0%,
+    rgba(255, 255, 51, 0.5) 20%,
+    rgba(255, 255, 0, 0.4) 40%,
+    rgba(255, 235, 0, 0.3) 60%,
+    rgba(255, 220, 0, 0.15) 80%,
+    transparent 100%
+  );
+  z-index: 0;
+  filter: blur(20px);
+  transition: all 0.3s ease;
+}
+
+.shloka-content {
+  position: relative;
+  z-index: 1;
+  background-image: url('/cards.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 3px solid #C41E3A;
+  border-radius: 15px;
+  padding: 40px 35px;
+  max-width: 550px;
+  margin: 0 auto;
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.2),
+    0 0 40px rgba(255, 255, 51, 0.5),
+    0 0 60px rgba(255, 255, 0, 0.4);
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.shloka-content:hover {
+  box-shadow: 
+    0 15px 40px rgba(0, 0, 0, 0.25),
+    0 0 60px rgba(255, 193, 7, 0.6),
+    0 0 80px rgba(255, 152, 0, 0.5);
+  transform: scale(1.02);
+}
+
+.shloka-content:active {
+  box-shadow: 
+    0 20px 50px rgba(0, 0, 0, 0.3),
+    0 0 80px rgba(255, 215, 0, 0.8),
+    0 0 100px rgba(255, 193, 7, 0.7),
+    0 0 120px rgba(255, 152, 0, 0.6);
+  transform: scale(1.05);
+}
+
+.shloka-card:active::before {
+  width: 130%;
+  height: 130%;
+  background: radial-gradient(ellipse at center, 
+    rgba(255, 215, 0, 0.7) 0%,
+    rgba(255, 193, 7, 0.6) 20%,
+    rgba(255, 152, 0, 0.5) 40%,
+    rgba(255, 111, 0, 0.4) 60%,
+    rgba(255, 87, 34, 0.2) 80%,
+    transparent 100%
+  );
+  filter: blur(25px);
+}
+
+.shloka-title {
+  text-align: center;
+  font-size: 1.9rem;
+  color: #8B2500;
+  margin-bottom: 25px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.shloka-sanskrit {
+  text-align: center;
+  font-size: 1.6rem;
+  color: #2c2c2c;
+  line-height: 2.2;
+  margin-bottom: 25px;
+  font-family: 'Noto Sans Devanagari', 'Kokila', 'Mangal', sans-serif;
+  font-weight: 700;
+  text-shadow: 0.5px 0.5px 1px rgba(255, 255, 255, 0.7);
+  white-space: pre-line;
+}
+
+.shloka-translation,
+.shloka-meaning {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.translation-label,
+.meaning-label {
+  display: block;
+  font-size: 1.25rem;
+  color: #D2691E;
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  text-shadow: 0.5px 0.5px 1px rgba(255, 255, 255, 0.5);
+}
+
+.shloka-translation p,
+.shloka-meaning p {
+  font-size: 1.05rem;
+  color: #3c3c3c;
+  line-height: 1.9;
+  margin: 0;
+  font-weight: 500;
+  text-shadow: 0.5px 0.5px 1px rgba(255, 255, 255, 0.3);
+}
+
+@media (max-width: 768px) {
+  .shloka-card {
+    padding: 25px 10px;
+    margin: 20px auto;
+  }
+
+  .shloka-content {
+    padding: 20px 15px;
+  }
+
+  .shloka-title {
+    font-size: 1.4rem;
+  }
+
+  .shloka-sanskrit {
+    font-size: 1.1rem;
+  }
+}
+
+.shloka-audio-button {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #C41E3A;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.shloka-audio-button:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 6px 15px rgba(196, 30, 58, 0.4);
+}
+
+.shloka-audio-button:active {
+  transform: scale(0.95);
+}
+
+.shloka-audio-button {
+  position: absolute;
+  bottom: 15px;
+  left: 15px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #C41E3A;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  z-index: 10;
+}
+
+.shloka-audio-button:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 1);
+  box-shadow: 0 6px 15px rgba(196, 30, 58, 0.4);
+}
+
+.shloka-audio-button:active {
+  transform: scale(0.95);
+}

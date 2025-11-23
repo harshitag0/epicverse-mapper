@@ -1,0 +1,114 @@
+.app {
+  min-height: 100vh;
+  background: #FFFEF9;
+  position: relative;
+  overflow-x: hidden;
+}
+
+.app::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Ctext x='20' y='40' font-size='24' fill='%23E8C89F' opacity='0.25'%3Eॐ%3C/text%3E%3Ctext x='140' y='100' font-size='20' fill='%23E8C89F' opacity='0.2'%3Eक%3C/text%3E%3Ctext x='60' y='150' font-size='22' fill='%23E8C89F' opacity='0.22'%3Eघ%3C/text%3E%3Ctext x='10' y='180' font-size='18' fill='%23D4AF7A' opacity='0.18'%3Eक%3C/text%3E%3Ctext x='170' y='50' font-size='20' fill='%23D4AF7A' opacity='0.2'%3Eघ%3C/text%3E%3Ctext x='100' y='30' font-size='22' fill='%23E8C89F' opacity='0.23'%3Eॐ%3C/text%3E%3Ccircle cx='80' cy='80' r='25' stroke='%23E8C89F' stroke-width='1.5' fill='none' opacity='0.15'/%3E%3Cpath d='M 150 140 L 160 130 L 170 140 L 180 130 L 190 140 L 180 150 L 170 140 L 160 150 Z' stroke='%23E8C89F' stroke-width='1' fill='none' opacity='0.12'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  text-align: center;
+  font-size: 3rem;
+  color: #8B4513;
+  margin-bottom: 10px;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #A0522D;
+  margin-bottom: 50px;
+  font-weight: 400;
+  font-style: italic;
+  letter-spacing: 0.5px;
+}
+
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 35px;
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+@media (min-width: 1200px) {
+  .cards-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1199px) {
+  .cards-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .title {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+  
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
+/* Shlokas Section */
+.shlokas-section {
+  margin-top: 80px;
+  padding: 60px 20px;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: #8B4513;
+  margin-bottom: 50px;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.shlokas-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .section-title {
+    font-size: 1.8rem;
+  }
+
+  .shlokas-section {
+    margin-top: 50px;
+    padding: 40px 10px;
+  }
+}

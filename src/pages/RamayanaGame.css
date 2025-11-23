@@ -1,0 +1,269 @@
+.ramayana-game {
+  width: 100%;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid #8B4513;
+  padding: 10px 20px;
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 25px;
+  cursor: pointer;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.back-button:hover {
+  background: white;
+  transform: translateX(-5px);
+}
+
+.game-background {
+  min-height: 100vh;
+  height: 100vh;
+  width: 100vw;
+  background-image: url('/cards.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.temple {
+  position: absolute;
+  left: 0%;
+  bottom: 0%;
+  width: 65%;
+  max-width: 850px;
+  opacity: 0;
+  transform: translateY(50px) scale(0.9);
+  transition: all 2s ease-out;
+  z-index: 1;
+}
+
+.temple.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.temple img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.4));
+}
+
+.rama {
+  position: absolute;
+  right: 3%;
+  bottom: 3%;
+  width: 25%;
+  max-width: 350px;
+  opacity: 0;
+  transform: translateX(100px) scale(0.8);
+  transition: all 2s ease-out 1s;
+  z-index: 2;
+}
+
+.rama.visible {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+.rama img {
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, 0.5));
+}
+
+@media (max-width: 768px) {
+  .temple {
+    width: 60%;
+    left: 0%;
+    bottom: 0%;
+  }
+
+  .rama {
+    width: 35%;
+    right: 2%;
+    bottom: 2%;
+  }
+}
+
+.game-title {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  opacity: 0;
+  transform: translateX(-50%) translateY(-30px);
+  transition: all 1.5s ease-out;
+}
+
+.game-title.visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.game-title h1 {
+  font-size: 2.2rem;
+  color: #8B4513;
+  font-weight: 600;
+  text-align: center;
+  font-family: 'Georgia', 'Palatino', 'Times New Roman', serif;
+  font-style: italic;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  letter-spacing: 1.5px;
+  margin: 0;
+}
+
+.game-title .subtitle {
+  font-size: 1.3rem;
+  color: #DC143C;
+  font-weight: 400;
+  text-align: center;
+  font-family: 'Georgia', 'Palatino', serif;
+  font-style: normal;
+  text-shadow: 
+    1px 1px 3px rgba(0, 0, 0, 0.4),
+    0 0 10px rgba(220, 20, 60, 0.3);
+  letter-spacing: 1px;
+  margin: 15px 0 0 0;
+  opacity: 0.95;
+}
+
+@media (max-width: 768px) {
+  .game-title {
+    top: 8%;
+  }
+
+  .game-title h1 {
+    font-size: 1.3rem;
+    letter-spacing: 1px;
+  }
+
+  .game-title .subtitle {
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+}
+
+/* Kandas Section */
+.kandas-section {
+  min-height: 100vh;
+  padding: 80px 20px;
+  background: #FFFEF9;
+  position: relative;
+}
+
+.kandas-heading {
+  text-align: center;
+  font-size: 3rem;
+  color: #8B4513;
+  margin-bottom: 60px;
+  font-weight: 700;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.kandas-container {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.kanda-card {
+  background-image: url('/cards.jpeg');
+  background-size: cover;
+  background-position: center;
+  border: 3px solid #C41E3A;
+  border-radius: 15px;
+  padding: 35px 40px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.kanda-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.kanda-title {
+  font-size: 2rem;
+  color: #8B2500;
+  font-weight: 700;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.kanda-shloka {
+  font-size: 1.4rem;
+  color: #2c2c2c;
+  line-height: 2;
+  margin-bottom: 20px;
+  font-family: 'Noto Sans Devanagari', 'Kokila', 'Mangal', sans-serif;
+  font-weight: 600;
+  text-shadow: 0.5px 0.5px 1px rgba(255, 255, 255, 0.7);
+}
+
+.kanda-meaning {
+  margin-top: 20px;
+}
+
+.kanda-meaning .meaning-label {
+  display: inline-block;
+  font-size: 1.2rem;
+  color: #D2691E;
+  font-weight: 700;
+  margin-bottom: 10px;
+  margin-right: 10px;
+}
+
+.kanda-meaning p {
+  display: inline;
+  font-size: 1.1rem;
+  color: #3c3c3c;
+  line-height: 1.8;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .kandas-heading {
+    font-size: 2rem;
+  }
+
+  .kandas-container {
+    gap: 30px;
+  }
+
+  .kanda-card {
+    padding: 25px 20px;
+  }
+
+  .kanda-title {
+    font-size: 1.5rem;
+  }
+
+  .kanda-shloka {
+    font-size: 1.1rem;
+  }
+
+  .kanda-meaning .meaning-label {
+    font-size: 1rem;
+  }
+
+  .kanda-meaning p {
+    font-size: 0.95rem;
+  }
+}
